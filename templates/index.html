@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>Учёт трудового стажа</title>
+    <style>
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(0deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 0 0 30px 0;
+        }
+
+     
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 4px solid #f31299;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+
+        
+        .main-title {
+            text-align: center;
+            color: #2c3e50;
+            margin: 30px 0 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #f31268;
+            display: inline-block;
+            padding-bottom: 10px;
+            width: auto;
+            display: block;
+            width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        
+        .add-form {
+            background: #f8f9fa;
+            padding: 25px;
+            margin: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .input-field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .input-field input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .input-field input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+       
+        .btn-clear {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-clear:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        
+        .buttons-container {
+            display: flex;
+            gap: 15px;
+            align-items: flex-end;
+        }
+
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a1a2e 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        
+        .total-box {
+            background: linear-gradient(135deg, #f3129d 0%, #e950a4 100%);
+            color: white;
+            margin: 20px 30px;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .total-box h3 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .total-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #808fa2;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>📋 Учёт трудового стажа</h1>
+            <p>Система учёта мест работы и общего стажа</p>
+        </div>
+
+       
+        <h2 class="main-title">📝 Список мест работы</h2>
+
+       
+        <div class="add-form">
+            <form method="POST">
+                <div class="form-group">
+                    <div class="input-field">
+                        <label>🏢 Наименование места работы</label>
+                        <input type="text" name="company" placeholder="Например: ООО «Ромашка»" required>
+                    </div>
+                    <div class="input-field">
+                        <label>⏱️ Срок работы (месяцев)</label>
+                        <input type="number" name="term" placeholder="Например: 24" min="1" required>
+                    </div>
+                    <div class="buttons-container">
+                        <div class="input-field">
+                            <button type="submit" class="btn-add">➕ Добавить</button>
+                        </div>
+                        <div class="input-field">
+                            <a href="/clear" class="btn-clear" onclick="return confirm('⚠️ ВНИМАНИЕ! Это действие удалит ВСЕ места работы из списка. Продолжить?')">🗑️ Clear </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+       
+        <div class="table-container">
+            {% if works %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Наименование места работы</th>
+                        <th>Срок работы (месяцы)</th>
+                        <th>Срок работы (годы/месяцы)</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for work in works %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td><strong>{{ work.company }}</strong></td>
+                        <td>{{ work.term }} мес.</td>
+                        <td>{{ work.term // 12 }} г. {{ work.term % 12 }} мес.</td>
+                        <td><a href="/delete/{{ work.id }}" class="delete-btn" onclick="return confirm('Удалить это место работы?')">🗑️ Удалить</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-message">
+                Список мест работы пуст. Добавьте первое место работы выше!
+            </div>
+            {% endif %}
+        </div>
+
+       
+        <div class="total-box">
+            <h3> Общий трудовой стаж</h3>
+            <div class="total-number">
+                {% if total_months > 0 %}
+                    {{ total_years }} г. {{ remaining_months }} мес.
+                    <span style="font-size: 0.6em;">({{ total_months }} месяцев всего)</span>
+                {% else %}
+                    0 г. 0 мес.
+                {% endif %}
+            </div>
+            <p style="margin: 0; opacity: 0.9;">Стаж рассчитывается автоматически на основе всех мест работы</p>
+        </div>
+
+       
+    </div>
+
+   
+    <script>
+        
+        document.querySelectorAll('.btn-clear').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (!confirm(' ВНИМАНИЕ! Это действие удалит ВСЕ записи о местах работы.\n\nОбщий стаж будет обнулён.\n\nВы уверены?')) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
